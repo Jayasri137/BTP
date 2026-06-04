@@ -115,7 +115,7 @@ const Hero = () => {
 
         <motion.h1 variants={itemVariants} className="text-4xl sm:text-5xl italic lg:text-7xl font-black text-slate-900 leading-none mb-6">
           BLUESTONE<br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-pink-600 italic uppercase">Tech Park</span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-pink-600 italic uppercase">Techpark</span>
         </motion.h1>
 
         <motion.p variants={itemVariants} className="text-slate-500 text-base sm:text-lg lg:text-xl mb-10 max-w-md leading-relaxed">
@@ -159,7 +159,7 @@ const Hero = () => {
         </motion.div>
 
         {/* The Orbital Interface */}
-        <div className="relative z-10 w-[300px] h-[300px] sm:w-[470px] sm:h-[470px] lg:w-[500px] lg:h-[500px] flex items-center justify-center">
+        <div className="relative z-10 w-[350px] h-[350px] sm:w-[470px] sm:h-[470px] lg:w-[500px] lg:h-[500px] flex items-center justify-center">
 
           <motion.div
             animate={{ rotate: 360 }}
@@ -238,7 +238,7 @@ const Hero = () => {
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 1.5 }}
-          className="absolute bottom-10 md:right-15 hidden flex bg-white/90 backdrop-blur-lg border border-slate-100 px-6 py-3 rounded-2xl shadow-xl items-center gap-6 sm:gap-8"
+          className="absolute bottom-10 md:right-15 hidden md:flex bg-white/90 backdrop-blur-lg border border-slate-100 px-6 py-3 rounded-2xl shadow-xl items-center gap-6 sm:gap-8"
         >
           <div className="flex flex-col items-center opacity-50"><Database size={18} /><span className="text-[7px] mt-1 font-bold uppercase">Data</span></div>
           <div className="flex flex-col items-center text-blue-600 font-black"><Cpu size={18} /><span className="text-[7px] mt-1 uppercase">Logic</span></div>
@@ -367,7 +367,7 @@ export const InnovationTimeline = () => {
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                className="absolute left-[-22px] md:left-1/2 md:-translate-x-1/2 top-10 w-4 h-4 rounded-full bg-blue-600 border-4 border-white z-20"
+                className="absolute left-[16px] md:left-1/2 md:-translate-x-1/2 top-10 w-4 h-4 rounded-full bg-blue-600 border-4 border-white z-20"
               />
               <TimelineSection phase={phase} index={i} isEven={i % 2 !== 0} />
             </div>
@@ -402,8 +402,8 @@ export const VerticalShowcase = () => {
   const nodeOpacity = useTransform(smoothScroll, [0.1, 0.3, 0.7, 0.9], [0, 1, 1, 0]);
 
   return (
-    <section ref={containerRef} className="relative h-[100vh] bg-slate-950 overflow-hidden">
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden">
+    <section ref={containerRef} className="relative min-h-screen lg:h-[100vh] bg-slate-950 overflow-hidden">
+      <div className="static lg:sticky top-0 h-auto lg:h-screen w-full flex flex-col justify-center overflow-hidden py-20 lg:py-0">
 
         {/* LARGE BACKGROUND TEXT */}
         <motion.div
@@ -446,7 +446,7 @@ export const VerticalShowcase = () => {
               transition={{ delay: 0.2 }}
               className="text-slate-400 text-lg md:text-xl max-w-md font-light leading-relaxed"
             >
-              Bluestone Tech Park serves as the core technology vertical, powering the entire digital ecosystem of Bluestone Group of Institutions.
+              Bluestone Techpark serves as the core technology vertical, powering the entire digital ecosystem of Bluestone Group of Institutions.
             </motion.p>
 
             <div className="flex gap-10">
@@ -580,7 +580,7 @@ export const EcosystemGrid = () => {
           </motion.h2>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-3 gap-6 h-[750px]">
+        <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-[repeat(6,minmax(150px,1fr))] md:grid-rows-3 gap-6 h-auto min-h-[1000px] md:min-h-0 md:h-[750px]">
           {dbDivisions.map((item, i) => (
             <motion.div
               key={i}

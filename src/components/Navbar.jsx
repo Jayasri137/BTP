@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
-import Logo from "../assets/logo.png";
+import Logo from "../assets/Techpark Logo.png";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +16,13 @@ export const Navbar = () => {
       try {
         const res = await fetch("https://bluestoneinternationalpreschool.com/techpark_api/api/services");
         const data = await res.json();
-        setDbServices(data);
+        if (data && Array.isArray(data.data)) {
+          setDbServices(data.data);
+        } else if (Array.isArray(data)) {
+          setDbServices(data);
+        } else {
+          setDbServices([]);
+        }
       } catch (err) {
         console.error("Navbar services fetch error:", err);
       }
@@ -49,7 +55,7 @@ export const Navbar = () => {
     { 
       name: "Services", 
       href: "/services",
-      dropdown: dbServices.map(s => ({ name: s.title, href: `/services/${s.id}` }))
+      dropdown: (Array.isArray(dbServices) ? dbServices : []).map(s => ({ name: s.title, href: `/services/${s.id}` }))
     },
     { name: "Projects", href: "/projects" },
     { name: "Courses", href: "/courses" },
@@ -66,13 +72,10 @@ export const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center">
         
-        <Link to="/" className="flex items-center gap-2 md:gap-3 z-[110]">
-          <div className="w-8 h-8 md:w-10 md:h-10 rounded-full overflow-hidden shadow-sm">
-            <img src={Logo} alt="Logo" className="w-full h-full object-cover" />
+        <Link to="/" className="flex items-center z-[110]">
+          <div className="h-12 md:h-16">
+            <img src={Logo} alt="Bluestone Techpark Logo" className="h-full w-auto object-contain" />
           </div>
-          <span className="text-lg md:text-xl font-black text-blue-600 italic tracking-tighter leading-none uppercase">
-            BLUESTONE <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-blue-600">TECHPARK</span>
-          </span>
         </Link>
 
         {/* Desktop Menu */}

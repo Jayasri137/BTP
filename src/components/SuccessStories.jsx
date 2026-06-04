@@ -36,9 +36,7 @@ export const SuccessStories = () => {
   const [testimonials, setTestimonials] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const API_BASE = window.location.hostname === 'localhost' 
-    ? "http://localhost:5003" 
-    : "https://bluestoneinternationalpreschool.com/techpark_api";
+  const API_BASE = "https://bluestoneinternationalpreschool.com/techpark_api";
 
   const fetchTestimonials = async () => {
     try {

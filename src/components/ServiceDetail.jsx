@@ -14,7 +14,8 @@ export const ServiceDetail = () => {
     const fetchService = async () => {
       try {
         const res = await fetch("https://bluestoneinternationalpreschool.com/techpark_api/api/services");
-        const data = await res.json();
+        const json = await res.json();
+        const data = json.data && Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []);
         const found = data.find(s => s.id.toString() === id);
         setService(found);
       } catch (err) {

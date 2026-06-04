@@ -1,6 +1,7 @@
 import React from "react";
 import { Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
+import Logo from "../assets/Techpark Logo.png";
 
 export const Footer = () => {
   return (
@@ -12,15 +13,16 @@ export const Footer = () => {
           <div className="lg:col-span-1">
             <Link
               to="/"
-              className="text-2xl font-bold text-white tracking-tighter mb-6 block"
+              className="mb-6 inline-block"
             >
-              BLUESTONE <span className="text-white">TECHPARK</span>
+              <img src={Logo} alt="Bluestone Techpark Logo" className="h-12 md:h-16 w-auto object-contain p-2 rounded-xl" />
             </Link>
             <p className="text-slate-300 leading-relaxed mb-6">
               Empowering businesses with cutting-edge technology and shaping the
               future of developers through world-class education.
             </p>
             <div className="flex space-x-4">
+
               <a
                 href="https://www.linkedin.com/company/bluestone-techpark" target="_blank" rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center hover:bg-blue-500 hover:text-white transition-all"
@@ -107,7 +109,7 @@ export const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-blue-800/50 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
           <p>
-            &copy; {new Date().getFullYear()} Bluestone Tech Park. All rights reserved. v1.0.0
+            &copy; {new Date().getFullYear()} Bluestone Techpark. All rights reserved. v1.0.0
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

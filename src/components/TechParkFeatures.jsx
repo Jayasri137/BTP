@@ -111,7 +111,7 @@ export const TechParkFeatures = () => {
             })}
           </div>
 
-          <div className="lg:w-1/2 sticky top-24 h-[450px] w-full">
+          <div className="lg:w-1/2 static lg:sticky top-24 h-[450px] w-full">
             <div className="relative h-full w-full rounded-3xl overflow-hidden shadow-2xl bg-slate-200 transform-gpu">
               <AnimatePresence mode="popLayout">
                 <motion.div

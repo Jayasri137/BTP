@@ -289,9 +289,9 @@ export const Services = () => {
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent" />
                       </div>
 
-                      <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
-                        <div className="flex items-center gap-5 mb-6">
-                          <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-blue-600 flex-shrink-0 flex items-center justify-center">
+                      <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 md:p-12">
+                        <div className="flex items-center gap-3 md:gap-5 mb-4 md:mb-6">
+                          <div className="w-10 h-10 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-blue-600 flex-shrink-0 flex items-center justify-center">
                             <DynamicIcon name={service.icon_name} />
                           </div>
                           <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-white italic uppercase tracking-tighter">
@@ -305,17 +305,17 @@ export const Services = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
                           >
-                            <p className="text-slate-300 text-sm md:text-base mb-8 max-w-md leading-relaxed line-clamp-2">
+                            <p className="text-slate-300 text-xs sm:text-sm md:text-base mb-6 md:mb-8 max-w-md leading-relaxed line-clamp-2 md:line-clamp-3">
                               {service.description}
                             </p>
-                            <div className="flex flex-wrap gap-4">
+                            <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
                               <Link to={`/services/${service.id}`}>
-                                <button className="group flex items-center gap-3 px-8 py-4 bg-blue-600 text-white font-bold rounded-2xl hover:bg-slate-800 transition-all shadow-xl">
-                                  View Details <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                                <button className="w-full sm:w-auto group flex items-center justify-center gap-2 md:gap-3 px-5 py-3 md:px-8 md:py-4 bg-blue-600 text-white font-bold text-xs md:text-base rounded-xl md:rounded-2xl hover:bg-slate-800 transition-all shadow-xl">
+                                  View Details <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                                 </button>
                               </Link>
                               <Link to="/contact">
-                                <button className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold rounded-2xl hover:bg-white hover:text-slate-900 transition-all">
+                                <button className="w-full sm:w-auto px-5 py-3 md:px-8 md:py-4 bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold text-xs md:text-base rounded-xl md:rounded-2xl hover:bg-white hover:text-slate-900 transition-all">
                                   Contact Us
                                 </button>
                               </Link>
